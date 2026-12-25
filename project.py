@@ -1,5 +1,5 @@
 import requests
-API_KEY = "API_KEY"
+API_KEY = "API-KEY"
 #URL = "https://www.goldapi.io/api/price/XAU/INR"
 URL = "https://www.goldapi.io/api/XAU/INR"
 headers = {
@@ -9,14 +9,15 @@ headers = {
 response = requests.get(URL, headers=headers)
 response.raise_for_status()
 data = response.json()
-#rate_24k = data["price"] / 31.1034768
-rate_24k = data["price_gram_24k"]
-
+#rate_24kk = data["price"] / 31.1034768
+rate_24kk = data["price_gram_24k"]
+Import_duty = (15/100)
+rate_24k = rate_24kk + (rate_24kk*Import_duty)
 
 Weight =float(input("Enter the weight of the gold:- "))
 Purity = int(input("Enter the purity of gold:- "))
-GST = float(input("Enter the GST:- "))
 Making_rate = float(input("Enter the making of the gold in percentage:- "))
+GST = float(input("Enter the GST:- "))
 actual_24K_weight = Weight*(Purity/24)
 gold_price = (actual_24K_weight*rate_24k)
 making = gold_price*(Making_rate/100)
